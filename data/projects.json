@@ -1,0 +1,10 @@
+[
+  {
+    "id": "1",
+    "name": "مثال مشروع تجريبي",
+    "image": "https://i.postimg.cc/QMsWd9N1/shaheen-ys.png",
+    "description": "هذا مشروع تجريبي يمكنك حذفه أو تعديله. استبدله بمشاريعك الحقيقية لاحقاً.",
+    "link": "https://example.com",
+    "tags": ["React", "GSAP", "Design"]
+  }
+]
