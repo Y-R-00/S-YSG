@@ -1,0 +1,70 @@
+name: Semantic Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    name: Create semantic release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run semantic release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release
+
+      - name: Append categorized contributor list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          if [ -n "$TAG" ]; then
+            PREVIOUS_TAG="$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)"
+            node .github/scripts/append-contributors.js "$TAG" "$PREVIOUS_TAG" "${{ github.repository }}"
+          fi
+
+      - name: Notify Telegram about release
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_ADMIN_CHAT_ID" ]; then
+            TAG="$(git tag --points-at "$GITHUB_SHA" | head -n 1)"
+            if [ -n "$TAG" ]; then
+              MESSAGE="New SHAHEEN - YS release ${TAG}: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+            else
+              MESSAGE="Release workflow completed; this commit did not require a new semantic release."
+            fi
+            BODY="$(jq -n --arg chat_id "$TELEGRAM_ADMIN_CHAT_ID" --arg text "$MESSAGE" '{chat_id: $chat_id, text: $text}')"
+            curl --fail-with-body --silent --show-error \
+              -H "Content-Type: application/json" \
+              -d "$BODY" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              || echo "Telegram release notification failed."
+          else
+            echo "Telegram notification skipped: bot token or admin chat ID is not configured."
+          fi

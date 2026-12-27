@@ -3,10 +3,38 @@
   "version": "1.0.0",
   "description": "SHAHEEN - YS Portfolio - Cinematic dark personal website",
   "scripts": {
-    "start": "npx --yes serve -s . -l ${PORT:-3000}",
-    "dev": "npx --yes serve -s . -l 3000"
+    "start": "node server.js",
+    "dev": "serve -s . -l 3000",
+    "commit": "cz",
+    "prepare": "husky",
+    "build": "echo \"Static portfolio: no build step required\"",
+    "test": "echo \"Static portfolio: no test suite configured\""
   },
-  "keywords": ["portfolio", "shaheen", "gsap"],
+  "keywords": [
+    "portfolio",
+    "shaheen",
+    "gsap"
+  ],
   "author": "Yousef Z. A. Shaheen",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^11.0.3",
+    "commitizen": "^4.3.1",
+    "conventional-changelog-conventionalcommits": "^8.0.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "husky": "^9.1.7",
+    "semantic-release": "^24.2.7"
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  }
 }

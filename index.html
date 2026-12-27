@@ -17,23 +17,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261227" />
   
   <!-- Favicon (using main logo) -->
   <link rel="icon" href="https://i.postimg.cc/QMsWd9N1/shaheen-ys.png" type="image/png" />
 </head>
-<body>
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="loader-content">
-      <img src="https://i.postimg.cc/QMsWd9N1/shaheen-ys.png" alt="SHAHEEN Logo" class="loader-logo" />
-      <div class="loader-bar">
-        <div class="loader-progress"></div>
-      </div>
-      <p class="loader-text">𝐒𝐇𝐀𝐇𝐄𝐄𝐍 - 𝐘𝐒</p>
-    </div>
-  </div>
-
+<body class="loaded">
   <!-- Cursor Glow -->
   <div class="cursor-glow"></div>
 
@@ -50,14 +39,14 @@
         <li><a href="#projects" class="nav-link">المشاريع</a></li>
         <li><a href="#contact" class="nav-link">تواصل</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul>
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#about">عني</a></li>
@@ -73,17 +62,12 @@
       <div class="particles" id="particles"></div>
     </div>
     <div class="hero-content">
-      <div class="hero-logo-wrapper">
-        <img src="https://i.postimg.cc/QMsWd9N1/shaheen-ys.png" alt="SHAHEEN Logo" class="hero-logo" />
-        <div class="logo-ring"></div>
-        <div class="logo-ring ring-2"></div>
-      </div>
       <h1 class="hero-title">
         <span class="title-line">𝐒𝐇𝐀𝐇𝐄𝐄𝐍</span>
         <span class="title-line accent">- 𝐘𝐒</span>
       </h1>
       <p class="hero-subtitle">Developer • Creative Technologist • Digital Architect</p>
-      <p class="hero-name">يوسف ز. أ. شاهين</p>
+      <p class="hero-name">يوسف ز . أ . شاهين<br /><span lang="en" dir="ltr">Yousef Z. A. Shaheen</span></p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">استعرض المشاريع</a>
         <a href="#contact" class="btn btn-outline">تواصل معي</a>
@@ -104,18 +88,9 @@
         <div class="title-line-deco"></div>
       </div>
       <div class="about-grid">
-        <div class="about-image">
-          <div class="image-frame">
-            <img src="https://i.postimg.cc/QMsWd9N1/shaheen-ys.png" alt="SHAHEEN" />
-            <div class="frame-corner tl"></div>
-            <div class="frame-corner tr"></div>
-            <div class="frame-corner bl"></div>
-            <div class="frame-corner br"></div>
-          </div>
-        </div>
         <div class="about-content">
-          <h3>يوسف ز. أ. شاهين</h3>
-          <p class="about-role">مطور ويب • تقني إبداعي • مهندس رقمي</p>
+          <h3>يوسف ز . أ . شاهين | Yousef Z. A. Shaheen</h3>
+          <p class="about-role">Developer • Creative Technologist • Digital Architect</p>
           <p class="about-text">
             أهلاً بك في عالمي الرقمي. أنا مطور متخصص في بناء تجارب ويب سينمائية ومتطورة، 
             أجمع بين الدقة التقنية والرؤية الفنية لإنشاء مواقع وتطبيقات تترك أثراً لا يُنسى.
@@ -291,7 +266,6 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-logo">
-          <img src="https://i.postimg.cc/QMsWd9N1/shaheen-ys.png" alt="SHAHEEN" />
           <span>𝐒𝐇𝐀𝐇𝐄𝐄𝐍 - 𝐘𝐒</span>
         </div>
         <p class="footer-copy">© 2025 يوسف ز. أ. شاهين. جميع الحقوق محفوظة.</p>
@@ -301,6 +275,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261227"></script>
+  <script src="js/agent-widget.js?v=20261227" defer></script>
 </body>
 </html>

@@ -6,40 +6,10 @@
 (function () {
   'use strict';
 
-  // Register GSAP plugins
-  gsap.registerPlugin(ScrollTrigger);
-
-  // ========================================
-  // PRELOADER
-  // ========================================
-  const preloader = document.getElementById('preloader');
-  const progressBar = document.querySelector('.loader-progress');
-  let progress = 0;
-
-  const loadInterval = setInterval(() => {
-    progress += Math.random() * 15 + 5;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(loadInterval);
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-        document.body.classList.add('loaded');
-        initAnimations();
-      }, 400);
-    }
-    progressBar.style.width = progress + '%';
-  }, 120);
-
-  // Fallback: hide after 3s max
-  setTimeout(() => {
-    if (!preloader.classList.contains('hidden')) {
-      clearInterval(loadInterval);
-      progressBar.style.width = '100%';
-      preloader.classList.add('hidden');
-      document.body.classList.add('loaded');
-      initAnimations();
-    }
-  }, 3000);
+  const hasGsap = typeof window.gsap !== 'undefined';
+  if (hasGsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
   // ========================================
   // CURSOR GLOW
@@ -99,13 +69,18 @@
 
   // Mobile menu
   navToggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-    navToggle.classList.toggle('active');
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
   });
 
   mobileMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
     });
   });
 
@@ -260,7 +235,7 @@
       .map(
         (p, i) => `
       <article class="project-card" data-index="${i}">
-        <img src="${p.image || 'https://i.postimg.cc/QMsWd9N1/shaheen-ys.png'}" alt="${p.name}" class="project-image" loading="lazy" onerror="this.src='https://i.postimg.cc/QMsWd9N1/shaheen-ys.png'" />
+        <img src="${p.image || 'https://i.postimg.cc/QMsWd9N1/shaheen-ys.png'}" alt="${p.name}" class="project-image" loading="lazy" onerror="this.remove()" />
         <div class="project-body">
           <h3>${escapeHtml(p.name)}</h3>
           <p>${escapeHtml(p.description || '')}</p>
@@ -280,8 +255,8 @@
       )
       .join('');
 
-    // Animate cards on appear
-    gsap.from('.project-card', {
+    // Animate cards on appear when GSAP is available.
+    if (hasGsap) gsap.from('.project-card', {
       opacity: 0,
       y: 40,
       duration: 0.7,
@@ -351,16 +326,12 @@
   // ========================================
   function initAnimations() {
     createParticles();
+    if (!hasGsap) return;
 
     // Hero entrance
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    tl.from('.hero-logo-wrapper', {
-      scale: 0.6,
-      opacity: 0,
-      duration: 1.2,
-    })
-      .from(
+    tl.from(
         '.hero-title .title-line',
         {
           y: 60,
@@ -414,18 +385,6 @@
       });
     });
 
-    // About section
-    gsap.from('.about-image', {
-      x: -60,
-      opacity: 0,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.about-grid',
-        start: 'top 75%',
-      },
-    });
-
     gsap.from('.about-content > *', {
       x: 40,
       opacity: 0,
@@ -465,6 +424,8 @@
     });
   }
 
-  // Load projects on start
+  // Start immediately; the portfolio does not depend on a preloader or external animation CDN.
+  document.body.classList.add('loaded');
+  initAnimations();
   loadProjects();
 })();

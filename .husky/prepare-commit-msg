@@ -1,0 +1,32 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="$2"
+
+# Skip merges, rebases, fixes, and hooks that already carry a commit source.
+if [ -n "$COMMIT_SOURCE" ]; then
+  exit 0
+fi
+
+MESSAGE=$(cat "$COMMIT_MSG_FILE")
+case "$MESSAGE" in
+  feat*\:*|feat!*:* ) EMOJI="✨" ;;
+  fix*\:* ) EMOJI="🐛" ;;
+  docs*\:* ) EMOJI="📝" ;;
+  style*\:* ) EMOJI="🎨" ;;
+  refactor*\:* ) EMOJI="♻️" ;;
+  chore*\:* ) EMOJI="🚀" ;;
+  security*\:* ) EMOJI="🔒" ;;
+  perf*\:* ) EMOJI="⚡" ;;
+  lint*\:* ) EMOJI="🚨" ;;
+  * ) exit 0 ;;
+esac
+
+case "$MESSAGE" in
+  *": ✨ "*|*": 🐛 "*|*": 📝 "*|*": 🎨 "*|*": ♻️ "*|*": 🚀 "*|*": 🔒 "*|*": ⚡ "*|*": 🚨 "*)
+    exit 0
+    ;;
+esac
+
+printf '%s\n' "$MESSAGE" | sed -E "1s/^([^:]+):[[:space:]]*/\1: ${EMOJI} /" > "$COMMIT_MSG_FILE"
