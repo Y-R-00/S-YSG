@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b0c10">
+  <title>SHAHEEN • Super Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="brand-mark">S<span>•</span></div>
+      <p class="eyebrow">SHAHEEN — YS / CONTROL PLANE</p>
+      <h1 data-ar="مرحباً بعودتك" data-en="Welcome back">مرحباً بعودتك</h1>
+      <p class="muted" data-ar="سجّل الدخول لإدارة منصتك" data-en="Sign in to manage your platform">سجّل الدخول لإدارة منصتك</p>
+      <label><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span><input name="email" type="email" autocomplete="username" required></label>
+      <label><span data-ar="كلمة المرور" data-en="Password">كلمة المرور</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary wide" type="submit" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button>
+      <p class="form-message" id="loginMessage" role="status"></p>
+      <a class="back-link" href="/">← <span data-ar="العودة إلى الموقع" data-en="Back to portfolio">العودة إلى الموقع</span></a>
+    </form>
+  </main>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/admin"><span class="brand-mark">S<span>•</span></span><span>SHAHEEN <small>ADMIN STUDIO</small></span></a>
+      <label class="site-picker"><span data-ar="مساحة العمل" data-en="Workspace">مساحة العمل</span><select id="siteSwitcher"><option value="main">SHAHEEN — YS</option></select></label>
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-section="dashboard" data-ar="لوحة القيادة" data-en="Dashboard">لوحة القيادة</button>
+        <button class="nav-item" data-section="projects" data-ar="المشاريع والمحتوى" data-en="Projects & content">المشاريع والمحتوى</button>
+        <button class="nav-item" data-section="comments" data-ar="إدارة التعليقات والتفاعلات" data-en="Comments & engagement">إدارة التعليقات والتفاعلات</button>
+        <button class="nav-item" data-section="notifications" data-ar="الإشعارات" data-en="Notifications">الإشعارات</button>
+        <button class="nav-item" data-section="plugins" data-ar="الإضافات" data-en="Plugins">الإضافات</button>
+        <button class="nav-item" data-section="api" data-ar="مفاتيح API" data-en="API keys">مفاتيح API</button>
+        <button class="nav-item" data-section="settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</button>
+        <button class="nav-item" data-section="design" data-ar="المظهر والتصميم" data-en="Appearance & design">المظهر والتصميم</button>
+        <button class="nav-item" data-section="site-settings" data-ar="إعدادات الموقع" data-en="Site settings">إعدادات الموقع</button>
+        <button class="nav-item" data-section="backups" data-ar="النسخ الاحتياطي" data-en="Backups">النسخ الاحتياطي</button>
+        <button class="nav-item" data-section="audit" data-ar="سجل العمليات" data-en="Audit log">سجل العمليات</button>
+        <button class="nav-item" data-section="general" data-ar="الإعدادات العامة" data-en="General settings">الإعدادات العامة</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="health-pill"><i></i><span id="healthLabel">...</span></div>
+        <button class="text-button" id="logoutButton" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>SHAHEEN</span><b>/</b><strong id="sectionName">لوحة القيادة</strong></div>
+        <div class="top-actions">
+          <div class="global-search-wrap"><label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="بحث شامل..." aria-label="Global search"><kbd>⌘ K</kbd></label><div class="global-search-results" id="globalSearchResults" hidden></div></div>
+          <button class="icon-button" id="languageButton" title="Arabic / English">AR</button>
+          <button class="icon-button" id="themeButton" title="Light / dark theme">◐</button>
+          <button class="avatar" id="accountButton" title="Admin account">YS</button>
+        </div>
+      </header>
+      <section class="content">
+        <div class="command-overlay" id="commandOverlay" hidden>
+          <div class="command-box"><input id="commandSearch" placeholder="ابحث عن إجراء أو صفحة..."><div id="commandResults"></div><small>ESC للإغلاق · ↑ ↓ للتنقل · Enter للاختيار</small></div>
+        </div>
+        <div class="page-heading">
+          <div><p class="eyebrow" id="pageEyebrow">OVERVIEW / 2026</p><h1 id="pageTitle">لوحة القيادة</h1><p class="muted" id="pageDescription">نظرة موحدة على منصتك ومحتواك.</p></div>
+          <div class="heading-actions"><button class="secondary" id="exportButton">تصدير المحتوى</button><label class="secondary file-button">استيراد<input id="importInput" type="file" accept="application/json"></label><button class="primary" id="createButton">＋ إنشاء جديد</button></div>
+        </div>
+        <div id="pageContent"></div>
+        <footer>SHAHEEN STUDIO <span>•</span> <span data-ar="مساحة إدارة آمنة" data-en="Secure admin workspace">مساحة إدارة آمنة</span></footer>
+      </section>
+    </main>
+    <dialog id="recordDialog">
+      <form method="dialog" id="recordForm">
+        <div class="dialog-heading"><div><p class="eyebrow">CONTENT WORKSPACE</p><h2 id="recordTitle">إنشاء مشروع</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label><span data-ar="اسم المشروع" data-en="Project name">اسم المشروع</span><input name="name" maxlength="120" required></label>
+          <label><span data-ar="الرابط" data-en="Project URL">الرابط</span><input name="link" type="url"></label>
+          <label class="full"><span data-ar="الوصف" data-en="Description">الوصف</span><textarea name="description" rows="3"></textarea></label>
+          <label><span data-ar="صورة المشروع" data-en="Project image">صورة المشروع</span><input name="image" type="url"></label>
+          <label><span data-ar="التصنيف" data-en="Category">التصنيف</span><input name="category"></label>
+          <label><span data-ar="النوع" data-en="Type">النوع</span><select name="type"><option>project</option><option>post</option><option>page</option><option>service</option><option>product</option></select></label>
+          <label><span data-ar="الحالة" data-en="Status">الحالة</span><select name="status"><option value="published">منشور</option><option value="draft">مسودة</option><option value="scheduled">مجدول</option><option value="pending">قيد المراجعة</option></select></label>
+          <label><span data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</span><input name="username"></label>
+          <label><span data-ar="البريد" data-en="Email">البريد</span><input name="email" type="email"></label>
+          <label><span data-ar="الشعار" data-en="Logo">الشعار</span><input name="logo" type="url"></label>
+          <label><span data-ar="الغلاف" data-en="Cover">الغلاف</span><input name="cover" type="url"></label>
+          <label><span data-ar="ملف المشروع" data-en="Project file">ملف المشروع</span><input name="file" type="url"></label>
+          <label><span data-ar="موعد النشر" data-en="Publish at">موعد النشر</span><input name="publishAt" type="datetime-local"></label>
+          <label class="full"><span data-ar="وسوم (مفصولة بفاصلة)" data-en="Tags (comma-separated)">وسوم (مفصولة بفاصلة)</span><input name="tags"></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary" value="cancel">إلغاء</button><button class="primary" id="saveRecordButton" value="default">حفظ</button><button class="primary publish-button" id="publishRecordButton" type="button">نشر المشروع</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

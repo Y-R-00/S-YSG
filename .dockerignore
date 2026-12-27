@@ -3,6 +3,8 @@
 .husky
 node_modules
 npm-debug.log*
+data/platform.json
+uploads
 .env
 .env.*
 !.env.example

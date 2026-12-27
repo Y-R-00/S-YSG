@@ -4,7 +4,7 @@
 
 # 𝐒𝐇𝐀𝐇𝐄𝐄𝐍 — 𝐘𝐒
 
-### Cinematic Dark Portfolio • موقع شخصي سينمائي داكن
+### Luxury 2026 Portfolio & Multi-Tenant Creator Platform • منصة أعمال وإدارة متكاملة
 
 [![LIVE DEMO](https://img.shields.io/badge/LIVE-DEMO-111111?style=for-the-badge&logo=vercel&logoColor=white)](https://y-r-00.github.io/S-YSG/)
 [![RAILWAY](https://img.shields.io/badge/RAILWAY-DEPLOY-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/)
@@ -24,13 +24,16 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yousef-z-445aba414)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtube.com/@shaheenos)
 [![X](https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/You_sh94)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/_88.1_)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/_88.1_?fqnt=MXR1ZHdtcXVmZW5vbg==)
 [![TikTok](https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white)](https://www.tiktok.com/@zix8ii)
 [![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/B0SS_S1)
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/kgwKFPTmZE)
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/share/19u4QUKFTL/)
-[![Threads](https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white)](https://www.threads.com/@1.0_v_)
-[![Snapchat](https://img.shields.io/badge/Snapchat-FFFC00?style=flat-square&logo=snapchat&logoColor=black)](https://www.snapchat.com/add/fi1_oo)
+[![Threads](https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white)](https://www.threads.com/@1.0_v_?invite=0‌)
+[![Snapchat](https://img.shields.io/badge/Snapchat-FFFC00?style=flat-square&logo=snapchat&logoColor=black)](https://www.snapchat.com/add/fi1_oo?share_id=ez2rePla17Q&locale=ar-JO)
+[![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/fi1_oo)
+
+📧 [Gmail](mailto:shaheen.group000@gmail.com) · [Yahoo Mail](mailto:shaheen.group000@yahoo.com) · [WhatsApp QR](https://i.postimg.cc/5ykf06Fn/Whats-App-Qr.jpg)
 
 </div>
 
@@ -38,17 +41,32 @@
 
 ## ✨ نظرة عامة | Overview
 
-**SHAHEEN - YS** هو معرض أعمال سينمائي داكن يجمع الهوية البصرية الفاخرة، الحركة المتقنة، وتجربة عربية متماسكة في واجهة واحدة جاهزة للنشر.
+**SHAHEEN - YS** هو معرض أعمال سينمائي ولوحة إدارة متعددة المساحات، يجمع الهوية البصرية الفاخرة، إدارة المحتوى، PostgreSQL مع تخزين JSON تلقائي، وأدوات AI جاهزة للنشر.
 
-An obsidian-led cinematic portfolio that blends precision motion, a silver geometric identity, responsive layouts, and a polished Arabic-first digital experience.
+An obsidian-led bilingual portfolio and full-stack creator platform with an authenticated admin studio, multi-tenant content APIs, PostgreSQL/JSON storage, moderation, scheduling, media uploads, and AI tools.
 
 | المجال | التفاصيل |
 |:---:|:---|
 | 🎨 **الهوية البصرية** | Deep Obsidian + Pure White + Futuristic Silver |
 | ⚡ **التأثيرات** | GSAP, ScrollTrigger, Canvas particles, cursor glow |
 | 📱 **متجاوب** | Mobile-first experience across all screen sizes |
-| 🧩 **المشاريع** | Dynamic portfolio cards powered by persistent JSON data |
+| 🧩 **المشاريع** | Dynamic portfolio cards powered by PostgreSQL/JSON storage |
 | 🌐 **جاهز للنشر** | Railway, Cloudflare Pages, Vercel, Netlify, and GitHub Pages |
+| 🛡️ **لوحة الإدارة** | `/admin` — Arabic/English, RTL/LTR, JWT-authenticated |
+| 🐘 **التخزين** | PostgreSQL when `DATABASE_URL` is configured; local JSON fallback otherwise |
+| 🤖 **الذكاء الاصطناعي** | AI chat, web search, page scrape, TTS, and Telegram webhook |
+
+♥️ 🤯 👻 💯 🎉 🔥 💌 🫂 🫀 🫶 ✊ 👆 🖐️ 🤌 👌 🤝 🍀 ⚙️ ⚡ 🌍 🏔️ 🐉 🐛 🍻 🚧 🚨 ⚓
+
+## 📸 لقطات الشاشة | Screenshots
+
+| الصفحة | المعاينة |
+|---|---|
+| Portfolio / الملف الشخصي | ![Portfolio home](https://i.postimg.cc/139QRwVf/Screenshot-2026-12-27-08-25-18-67-40deb401b9ffe8e1df2f1cc5ba480b12.jpg) |
+| About / عني | ![About page](https://i.postimg.cc/pL2HVz5h/Screenshot-2026-12-27-08-25-35-01-40deb401b9ffe8e1df2f1cc5ba480b12.jpg) |
+| Projects / المشاريع | ![Projects page](https://i.postimg.cc/jSsbqPnn/Screenshot-2026-12-27-08-26-00-27-40deb401b9ffe8e1df2f1cc5ba480b12.jpg) |
+| Contact / التواصل | ![Contact page](https://i.postimg.cc/CxFgMknf/Screenshot-2026-12-27-08-26-25-40-40deb401b9ffe8e1df2f1cc5ba480b12.jpg) |
+| Admin studio / لوحة الإدارة | ![Admin studio](https://i.postimg.cc/dVqYQrZC/Screenshot-2026-12-27-08-27-33-63-40deb401b9ffe8e1df2f1cc5ba480b12.jpg) |
 
 ---
 
@@ -69,7 +87,12 @@ An obsidian-led cinematic portfolio that blends precision motion, a silver geome
 - ✨ **Visual Atmosphere** — interactive particles and cursor glow
 - 🌍 **Bilingual-first** — native Arabic layout with English technical context
 - 📱 **Responsive Experience** — fluid desktop and mobile presentation
-- 🧩 **Project System** — JSON-based content for permanent project updates
+- 🧩 **Project System** — PostgreSQL-backed content with local JSON fallback
+- 🛡️ **Admin studio** — secure login, project CRUD, audit history, media uploads, import/export
+- 🏙️ **Multi-tenant** — site switcher, tenant/site records, site-level settings
+- 💬 **Community tools** — comment approve/spam/block workflows, reports, ratings and notifications
+- 🧰 **Creator platform** — plugin catalog, visual page builder, scheduled publishing
+- 💳 **Commerce architecture** — plans, subscriptions, invoices, payments, coupons and taxes
 - ⚡ **Lightweight Delivery** — vanilla HTML, CSS, and JavaScript
 - 🔤 **Curated Typography** — Cairo and Orbitron type pairing
 - 🚀 **Automated Operations** — Railway deployment, semantic tags, and releases
@@ -81,14 +104,20 @@ An obsidian-led cinematic portfolio that blends precision motion, a silver geome
 ```text
 S-YSG/
 ├── index.html                 # Main application entry
+├── admin.html                 # Bilingual /admin workspace
 ├── css/
-│   └── style.css              # Visual system and responsive styles
+│   ├── style.css              # Portfolio visual system
+│   └── admin.css              # Admin studio visual system
 ├── js/
-│   └── main.js                # Motion and portfolio interactions
+│   ├── main.js                # Motion, projects, search and voice tools
+│   └── admin.js               # Admin auth, dashboard and platform tools
 ├── data/
 │   └── projects.json          # Permanent project content
+├── db/
+│   ├── schema.sql             # PostgreSQL platform tables
+│   └── store.js               # PostgreSQL + automatic JSON storage
 ├── .github/workflows/         # Release and Railway automation
-├── server.js                  # Static server, AI APIs, tools, and Telegram webhook
+├── server.js                  # Portfolio, authenticated admin APIs, AI and Telegram APIs
 ├── js/agent-widget.js         # Optional floating AI chat interface
 ├── css/agent-widget.css       # Isolated chat widget styles
 ├── Dockerfile                 # Production container image
@@ -96,6 +125,40 @@ S-YSG/
 ├── package.json               # Runtime and release tooling
 └── README.md
 ```
+
+### 🧩 Architecture & modules
+
+![Platform modules](https://i.postimg.cc/bwdt5DYM/puzzle-piece.webp)
+
+| Layer | Responsibility | Core modules |
+|---|---|---|
+| Public experience | Portfolio, project cards, search, text-to-speech, floating assistant | `index.html`, `js/main.js`, `js/agent-widget.js` |
+| Admin and API | Login/JWT, CRUD, media uploads, moderation, settings, audit trail | `/admin`, `/api/admin/*`, `server.js` |
+| Content | Sites, pages, posts, projects, services, products, media | `sites`, `pages`, `posts`, `projects`, `services`, `products`, `media_library` |
+| Community | Comments, reports, blocked words, ratings, notifications | `comments`, `reports`, `blocked_words`, `ratings`, `notifications`, `notification_preferences` |
+| Platform operations | Backups, settings, audit, plugins, licenses and versions | `backups`, `system_settings`, `site_settings`, `audit_logs`, `plugins`, `licenses`, `plugin_logs`, `plugin_versions` |
+| Commerce | Plans, subscriptions, invoices, payments, discounts and tax | `plans`, `subscriptions`, `invoices`, `payments`, `coupons`, `taxes` |
+| Builder & AI | Layouts, providers, usage, conversations, tasks and timed publishing | `page_builder_layouts`, `ai_providers`, `ai_usage`, `ai_conversations`, `ai_tasks`, `scheduled_posts` |
+
+### 🚪 Admin, login & tenant access
+
+![Admin and tenant access](https://i.postimg.cc/BntKzLZz/door.webp)
+
+Open `/admin` and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The JWT is signed using `JWT_SECRET`; configure all three variables before deployment. Tenant/site records are managed in the workspace switcher and site settings. Admin APIs require `Authorization: Bearer <token>`.
+
+The workspace provides project create/edit/delete/publish, import/export, uploads (image/video/audio/file), scheduled posts, comment moderation, plugin records, API provider status, maintenance mode, notifications, builder layouts, backups, audit events, and subscription/payment resource management. `Ctrl+K` opens the command palette.
+
+Core routes: `POST /api/admin/login`; `GET /api/admin/session`, `/api/admin/health`; `GET/POST /api/admin/resources/:table`; `PUT/DELETE /api/admin/resources/:table/:id`; `POST /api/admin/upload`; `PUT /api/admin/maintenance`; and public `GET /api/projects`. Platform tables are allow-listed and all write routes require a valid admin token.
+
+#### 🗃️ Database tables
+
+| Domain | Tables |
+|---|---|
+| Organization & access | `tenants`, `sites`, `users`, `roles`, `permissions` |
+| Content & community | `pages`, `posts`, `projects`, `services`, `products`, `media_library`, `comments`, `reports`, `blocked_words`, `ratings` |
+| Messaging & operations | `notifications`, `notification_preferences`, `backups`, `system_settings`, `site_settings`, `audit_logs` |
+| Extensions & commerce | `plugins`, `licenses`, `plugin_logs`, `plugin_versions`, `subscriptions`, `plans`, `invoices`, `payments`, `coupons`, `taxes` |
+| Builder & AI | `page_builder_layouts`, `ai_providers`, `ai_usage`, `ai_conversations`, `ai_tasks`, `scheduled_posts` |
 
 ---
 
@@ -108,7 +171,7 @@ Every push to `main` runs the GitHub Actions deployment workflow, verifies the s
 3. Optionally set `RAILWAY_PUBLIC_URL` as a repository variable for the deployment environment.
 4. Push to `main`, publish a `v*` tag, or use **Run workflow**.
 
-Railway uses `Dockerfile` when available, serves the static site and API on the injected `PORT`, checks `/api/health` for health, and restarts failed containers automatically.
+Railway uses `Dockerfile` when available, serves the site and APIs on the injected `PORT`, checks `/api/health`, and restarts failed containers automatically. Configure `DATABASE_URL` for durable PostgreSQL-backed records. If it is absent or the database cannot initialize, the app starts using local JSON files; Railway's local filesystem is ephemeral, so JSON fallback data and uploaded media are not durable across redeploys.
 
 ```bash
 # Local production preview
@@ -120,7 +183,7 @@ docker build -t shaheen-ys .
 docker run --rm -p 3000:3000 --env-file .env.example shaheen-ys
 ```
 
-Copy `.env.example` to `.env` and export its values before `npm start` when local environment variables are required (for example, `set -a; . ./.env; set +a`). The backend uses only Node.js built-ins; Railway injects `PORT` automatically.
+Copy `.env.example` to `.env` and export its values before `npm start` when local environment variables are required. The backend uses Node.js plus the `pg` PostgreSQL client; Railway injects `PORT` automatically.
 
 ---
 
@@ -181,6 +244,12 @@ Set values under the Railway service **Variables** tab. `PORT` is assigned by Ra
 |---|---|---|
 | Core | `PORT` | HTTP listener port; injected by Railway |
 | Core | `NODE_ENV` | Set to `production` |
+| Database | `DATABASE_URL` | PostgreSQL connection URL; omit to use JSON fallback |
+| Database | `PGSSL` | Set to `disable` for a local non-SSL database; otherwise TLS is enabled |
+| Admin (required) | `ADMIN_EMAIL` | Admin login email for `/admin` |
+| Admin (required) | `ADMIN_PASSWORD` | Strong admin password; store as a Railway secret |
+| Admin (required) | `JWT_SECRET` | Unique signing secret of at least 32 characters |
+| Platform | `MAINTENANCE_MODE` | Optional initial maintenance mode (`true`/`false`) |
 | Deployment | `RAILWAY_TOKEN` | GitHub Actions secret required by the separate Railway deployment workflow |
 | Telegram | `TELEGRAM_BOT_TOKEN` | Telegram Bot API credential |
 | Telegram | `TELEGRAM_ADMIN_CHAT_ID` | The only chat allowed to publish or trigger a deploy |
@@ -197,6 +266,8 @@ Set values under the Railway service **Variables** tab. `PORT` is assigned by Ra
 | Voice | `ELEVENLABS_VOICE_ID` | Optional custom ElevenLabs voice; defaults to the built-in multilingual voice |
 
 `RAILWAY_TOKEN` belongs in GitHub Actions secrets (not necessarily the running service). For the Actions deployment workflow, add it under repository **Settings → Secrets and variables → Actions**. The Telegram publishing token must remain a Railway service variable. Add the bot token and admin chat ID as Actions secrets too if workflow-level deployment/release notifications are desired.
+
+Use a persistent PostgreSQL service and set its connection URL in Railway for multi-deploy persistence. Keep `ADMIN_PASSWORD`, `JWT_SECRET`, database credentials, AI provider keys, and Telegram bot/webhook secrets private; never place them in browser code or commit them.
 
 ---
 

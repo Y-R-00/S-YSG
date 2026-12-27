@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
 const net = require("node:net");
+const crypto = require("node:crypto");
+const store = require("./db/store");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
@@ -61,16 +63,228 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".ico": "image/x-icon",
+  ".gif": "image/gif",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".mp4": "video/mp4",
+  ".pdf": "application/pdf",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".zip": "application/zip",
   ".webp": "image/webp",
 };
 
 const rateLimits = new Map();
+let maintenanceMode = process.env.MAINTENANCE_MODE === "true";
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+const UPLOAD_TYPES = new Map([
+  ["image/jpeg", ".jpg"], ["image/png", ".png"], ["image/webp", ".webp"], ["image/gif", ".gif"],
+  ["video/mp4", ".mp4"], ["audio/mpeg", ".mp3"], ["audio/mp4", ".m4a"],
+  ["application/pdf", ".pdf"], ["application/zip", ".zip"],
+]);
+
+function secureEqual(left, right) {
+  const a = Buffer.from(String(left));
+  const b = Buffer.from(String(right));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function signToken(payload) {
+  const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const signature = crypto.createHmac("sha256", process.env.JWT_SECRET).update(encoded).digest("base64url");
+  return `${encoded}.${signature}`;
+}
+
+function verifyToken(request) {
+  const token = request.headers.authorization?.match(/^Bearer ([A-Za-z0-9_.-]+)$/)?.[1];
+  if (!token || !process.env.JWT_SECRET) return false;
+  const [encoded, signature] = token.split(".");
+  if (!encoded || !signature) return false;
+  const expected = crypto.createHmac("sha256", process.env.JWT_SECRET).update(encoded).digest("base64url");
+  if (!secureEqual(signature, expected)) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+    return payload.exp > Date.now() && payload.email === process.env.ADMIN_EMAIL;
+  } catch {
+    return false;
+  }
+}
+
+function requireAdmin(request, response) {
+  if (!verifyToken(request)) {
+    jsonResponse(response, 401, { error: "Admin authentication required." });
+    return false;
+  }
+  return true;
+}
+
+function readRawBody(request, maxBytes) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    request.on("data", (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(Object.assign(new Error("Uploaded file is too large."), { status: 413 }));
+        request.resume();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    request.on("end", () => resolve(Buffer.concat(chunks)));
+    request.on("error", reject);
+  });
+}
+
+async function handlePlatformApi(request, response, url) {
+  if (request.method === "POST" && url.pathname === "/api/admin/login") {
+    if (!rateLimit(request, response, 10)) return true;
+    const body = await readBody(request, 8_000);
+    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD || (process.env.JWT_SECRET || "").length < 32) {
+      jsonResponse(response, 503, { error: "Admin login requires ADMIN_EMAIL, ADMIN_PASSWORD, and a JWT_SECRET of at least 32 characters." });
+      return true;
+    }
+    if (!secureEqual(body.email || "", process.env.ADMIN_EMAIL) || !secureEqual(body.password || "", process.env.ADMIN_PASSWORD)) {
+      jsonResponse(response, 401, { error: "Invalid email or password." });
+      return true;
+    }
+    jsonResponse(response, 200, {
+      token: signToken({ email: process.env.ADMIN_EMAIL, exp: Date.now() + 12 * 60 * 60 * 1000 }),
+      email: process.env.ADMIN_EMAIL,
+    });
+    return true;
+  }
+
+  if (request.method === "GET" && url.pathname === "/api/projects") {
+    const projects = await store.list("projects");
+    jsonResponse(response, 200, projects.filter((project) =>
+      (!project.tenantId || project.tenantId === "main") && (!project.status || project.status === "published")
+    ));
+    return true;
+  }
+
+  if (url.pathname.startsWith("/api/admin/")) {
+    if (!requireAdmin(request, response)) return true;
+    if (request.method === "GET" && url.pathname === "/api/admin/session") {
+      jsonResponse(response, 200, { email: process.env.ADMIN_EMAIL, resources: store.tables });
+      return true;
+    }
+    if (url.pathname === "/api/admin/health" && request.method === "GET") {
+      jsonResponse(response, 200, {
+        status: "ok", storage: store.mode(),
+        uptimeSeconds: Math.round(process.uptime()), node: process.version,
+        aiProviders: providerStatus(), maintenance: maintenanceMode,
+      });
+      return true;
+    }
+    if (url.pathname === "/api/admin/maintenance" && request.method === "PUT") {
+      const body = await readBody(request, 8_000);
+      maintenanceMode = Boolean(body.enabled);
+      await store.save("system_settings", { id: "maintenance-mode", enabled: maintenanceMode });
+      jsonResponse(response, 200, { enabled: maintenanceMode });
+      return true;
+    }
+    if (url.pathname === "/api/admin/search" && request.method === "GET") {
+      const query = (url.searchParams.get("q") || "").trim().toLowerCase();
+      if (query.length < 2 || query.length > 100) {
+        jsonResponse(response, 400, { error: "Search query must be between 2 and 100 characters." });
+        return true;
+      }
+      const tenantId = url.searchParams.get("tenantId") || "main";
+      const groups = await Promise.all(store.tables.map(async (table) => ({
+        table,
+        records: await store.list(table),
+      })));
+      const results = groups.flatMap(({ table, records }) => records
+        .filter((record) =>
+          (tenantId === "main" ? (!record.tenantId || record.tenantId === "main") : record.tenantId === tenantId) &&
+          JSON.stringify(record).toLowerCase().includes(query)
+        )
+        .map((record) => ({
+          table, id: record.id,
+          title: record.name || record.title || record.content || record.email || record.action || record.id,
+          detail: record.description || record.message || record.status || "",
+        })))
+        .slice(0, 20);
+      jsonResponse(response, 200, { results });
+      return true;
+    }
+    if (url.pathname === "/api/admin/upload" && request.method === "POST") {
+      const type = String(request.headers["content-type"] || "").split(";")[0].toLowerCase();
+      const extension = UPLOAD_TYPES.get(type);
+      if (!extension) {
+        jsonResponse(response, 415, { error: "Unsupported upload type. Use an image, MP4, MP3, M4A, PDF, or ZIP." });
+        return true;
+      }
+      const content = await readRawBody(request, MAX_UPLOAD_BYTES);
+      if (!content.length) {
+        jsonResponse(response, 400, { error: "Choose a file before uploading." });
+        return true;
+      }
+      const name = `${crypto.randomUUID()}${extension}`;
+      const directory = path.join(ROOT, "uploads");
+      await fs.promises.mkdir(directory, { recursive: true });
+      await fs.promises.writeFile(path.join(directory, name), content, { flag: "wx", mode: 0o644 });
+      const record = await store.save("media_library", {
+        id: crypto.randomUUID(), name, type, size: content.length, url: `/uploads/${name}`,
+      });
+      jsonResponse(response, 201, record);
+      return true;
+    }
+    const resourceMatch = url.pathname.match(/^\/api\/admin\/resources\/([a-z_]+)(?:\/([A-Za-z0-9_-]{1,100}))?$/);
+    if (resourceMatch) {
+      const [, table, id] = resourceMatch;
+      if (!store.tables.includes(table)) {
+        jsonResponse(response, 404, { error: "Unknown platform resource." });
+        return true;
+      }
+      if (request.method === "GET") {
+        const tenantId = url.searchParams.get("tenantId") || "main";
+        const allRecords = await store.list(table);
+        const records = allRecords.filter((record) =>
+          tenantId === "main" ? (!record.tenantId || record.tenantId === "main") : record.tenantId === tenantId
+        );
+        const record = id ? records.find((item) => item.id === id) : null;
+        if (id && !record) jsonResponse(response, 404, { error: "Resource not found." });
+        else jsonResponse(response, 200, id ? record : records);
+        return true;
+      }
+      if (request.method === "POST" && !id) {
+        const saved = await store.save(table, await readBody(request, 1_000_000));
+        await store.save("audit_logs", { action: "create", resource: table, resourceId: saved.id, actor: process.env.ADMIN_EMAIL });
+        jsonResponse(response, 201, saved);
+        return true;
+      }
+      if (request.method === "PUT" && id) {
+        const body = await readBody(request, 1_000_000);
+        const saved = await store.save(table, { ...body, id });
+        await store.save("audit_logs", { action: "update", resource: table, resourceId: id, actor: process.env.ADMIN_EMAIL });
+        jsonResponse(response, 200, saved);
+        return true;
+      }
+      if (request.method === "DELETE" && id) {
+        const removed = await store.remove(table, id);
+        if (!removed) {
+          jsonResponse(response, 404, { error: "Resource not found." });
+          return true;
+        }
+        await store.save("audit_logs", { action: "delete", resource: table, resourceId: id, actor: process.env.ADMIN_EMAIL });
+        jsonResponse(response, 200, { deleted: true });
+        return true;
+      }
+      response.writeHead(405, { Allow: "GET, POST, PUT, DELETE" });
+      response.end();
+      return true;
+    }
+    jsonResponse(response, 404, { error: "Admin API route not found." });
+    return true;
+  }
+  return false;
+}
 
 function jsonResponse(response, status, data) {
   response.writeHead(status, {
@@ -521,6 +735,14 @@ async function handleTelegramUpdate(update) {
 }
 
 async function handleApi(request, response, url) {
+  if (maintenanceMode && !["/api/health"].includes(url.pathname)) {
+    if (!url.pathname.startsWith("/api/admin/")) {
+      jsonResponse(response, 503, { error: "Site maintenance in progress." });
+      return;
+    }
+  }
+  if (await handlePlatformApi(request, response, url)) return;
+
   if (request.method === "GET" && url.pathname === "/api/health") {
     jsonResponse(response, 200, {
       status: "ok",
@@ -643,6 +865,13 @@ function serveStatic(request, response, url) {
   }
 
   if (requested === "/") requested = "/index.html";
+  if (requested === "/admin" || requested === "/admin/") requested = "/admin.html";
+  const adminAssets = ["/admin.html", "/css/admin.css", "/js/admin.js"];
+  if (maintenanceMode && !adminAssets.includes(requested)) {
+    response.writeHead(503, { "Content-Type": "text/html; charset=utf-8", "Retry-After": "300" });
+    response.end("<!doctype html><title>Maintenance</title><h1>Site maintenance in progress</h1>");
+    return;
+  }
   const relative = path.normalize(requested).replace(/^[/\\]+/, "");
   const filePath = path.resolve(ROOT, relative);
   if (!filePath.startsWith(`${ROOT}${path.sep}`)) {
@@ -652,7 +881,12 @@ function serveStatic(request, response, url) {
   }
 
   const topLevel = relative.split(path.sep)[0];
-  if (topLevel.startsWith(".") || ["node_modules", "server.js", "package.json", "package-lock.json"].includes(topLevel)) {
+  if (topLevel.startsWith(".") || ["node_modules", "db", "server.js", "package.json", "package-lock.json"].includes(topLevel)) {
+    response.writeHead(404);
+    response.end("Not found");
+    return;
+  }
+  if (relative === "data/platform.json") {
     response.writeHead(404);
     response.end("Not found");
     return;
@@ -698,9 +932,38 @@ const server = http.createServer(async (request, response) => {
   }
 });
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`SHAHEEN - YS server listening on port ${PORT}`);
-});
+async function processScheduledPosts() {
+  const due = (await store.list("scheduled_posts")).filter((post) =>
+    post.status !== "published" && post.publishAt && Date.parse(post.publishAt) <= Date.now()
+  );
+  for (const post of due) {
+    const projectId = post.projectId || post.id;
+    const project = (await store.list("projects")).find((item) => item.id === projectId);
+    await store.save("projects", {
+      ...(project || post),
+      id: projectId,
+      status: "published",
+      publishedAt: new Date().toISOString(),
+    });
+    await store.save("scheduled_posts", { ...post, projectId, status: "published" });
+  }
+}
+
+store.init()
+  .then(async () => {
+    const savedMode = (await store.list("system_settings")).find((setting) => setting.id === "maintenance-mode");
+    if (savedMode) maintenanceMode = Boolean(savedMode.enabled);
+    await processScheduledPosts();
+    setInterval(() => {
+      processScheduledPosts().catch((error) => console.error("Scheduled publishing failed:", error.message));
+    }, 60_000).unref();
+  })
+  .catch((error) => console.error("Storage initialization failed:", error.message))
+  .finally(() => {
+    server.listen(PORT, "0.0.0.0", () => {
+      console.log(`SHAHEEN - YS server listening on port ${PORT}`);
+    });
+  });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {

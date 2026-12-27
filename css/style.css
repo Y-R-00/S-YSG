@@ -285,6 +285,12 @@ body.loaded .cursor-glow {
   line-height: 1.2;
 }
 
+.identity-title {
+  font-family: var(--font-ar);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  letter-spacing: 0;
+}
+
 .title-line {
   display: block;
 }
@@ -514,6 +520,92 @@ section {
   border-color: var(--gray-light);
   color: var(--white);
   background: rgba(255,255,255,0.05);
+}
+
+.portfolio-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.portfolio-tool-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--gray-silver);
+  font-size: 0.85rem;
+}
+
+.portfolio-tool-form > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.portfolio-tool-form input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  background: var(--bg-elevated);
+  font: inherit;
+}
+
+.portfolio-tool-form .btn {
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+}
+
+.portfolio-tool-results {
+  grid-column: 1 / -1;
+  color: var(--gray-light);
+  font-size: 0.85rem;
+}
+
+.portfolio-tool-results a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--gray-silver);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-tool-results audio {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.about-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.about-contact-links h4 {
+  flex-basis: 100%;
+  color: var(--gray-light);
+  font-size: 0.9rem;
+}
+
+.about-contact-links a {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--gray-silver);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.about-contact-links a:hover {
+  border-color: var(--border-hover);
+  color: var(--white);
 }
 
 /* ========================================
@@ -876,6 +968,10 @@ section {
 }
 
 @media (max-width: 600px) {
+  .portfolio-tools {
+    grid-template-columns: 1fr;
+  }
+
   .hero-cta {
     flex-direction: column;
     align-items: center;

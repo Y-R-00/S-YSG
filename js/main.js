@@ -187,24 +187,25 @@
     if (stored) {
       try {
         projects = JSON.parse(stored);
+        if (!Array.isArray(projects)) projects = [];
       } catch (e) {
         projects = [];
       }
     }
 
-    // Also try fetch from data/projects.json (for permanent projects)
-    fetch('data/projects.json')
-      .then((res) => {
-        if (res.ok) return res.json();
-        return [];
-      })
-      .then((jsonProjects) => {
-        if (Array.isArray(jsonProjects) && jsonProjects.length > 0) {
-          // Merge: JSON projects first, then local ones not already present
-          const jsonIds = new Set(jsonProjects.map((p) => p.id || p.name));
-          const localOnly = projects.filter((p) => !jsonIds.has(p.id || p.name));
-          projects = [...jsonProjects, ...localOnly];
-        }
+    // Prefer persistent server-managed projects; static hosting still uses the JSON file.
+    Promise.all([
+      fetch('/api/projects').then((res) => res.ok ? res.json() : []).catch(() => []),
+      fetch('data/projects.json').then((res) => res.ok ? res.json() : []).catch(() => []),
+    ])
+      .then(([serverProjects, staticProjects]) => {
+        const serverIds = new Set(serverProjects.map((p) => p.id || p.name));
+        const knownIds = new Set([...serverProjects, ...staticProjects].map((p) => p.id || p.name));
+        projects = [
+          ...serverProjects.filter((p) => !p.status || p.status === 'published'),
+          ...staticProjects.filter((p) => !serverIds.has(p.id || p.name) && (!p.status || p.status === 'published')),
+          ...projects.filter((p) => !knownIds.has(p.id || p.name)),
+        ];
         renderProjects();
       })
       .catch(() => {
@@ -235,7 +236,7 @@
       .map(
         (p, i) => `
       <article class="project-card" data-index="${i}">
-        <img src="${p.image || 'https://i.postimg.cc/QMsWd9N1/shaheen-ys.png'}" alt="${p.name}" class="project-image" loading="lazy" onerror="this.remove()" />
+        <img src="${safeProjectUrl(p.image, true)}" alt="${escapeHtml(p.name || '')}" class="project-image" loading="lazy" onerror="this.remove()" />
         <div class="project-body">
           <h3>${escapeHtml(p.name)}</h3>
           <p>${escapeHtml(p.description || '')}</p>
@@ -246,7 +247,7 @@
                   .join('')}</div>`
               : ''
           }
-          <a href="${p.link || '#'}" target="_blank" rel="noopener" class="project-link">
+          <a href="${safeProjectUrl(p.link, false)}" target="_blank" rel="noopener" class="project-link">
             عرض المشروع →
           </a>
         </div>
@@ -273,6 +274,76 @@
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  }
+
+  function safeProjectUrl(value, image) {
+    const fallback = image ? 'https://i.postimg.cc/QMsWd9N1/shaheen-ys.png' : '#';
+    if (typeof value !== 'string' || value.length > 2_000) return fallback;
+    try {
+      const url = new URL(value, window.location.origin);
+      if (!['http:', 'https:'].includes(url.protocol)) return fallback;
+      if (url.origin === window.location.origin && !url.pathname.startsWith('/uploads/')) return fallback;
+      return escapeHtml(url.href);
+    } catch {
+      return fallback;
+    }
+  }
+
+  // Same-origin web search and text-to-speech tools share the portfolio's server API.
+  const toolsForm = document.getElementById('portfolioSearchForm');
+  const ttsForm = document.getElementById('portfolioTtsForm');
+  const toolResults = document.getElementById('portfolioToolResults');
+  if (toolsForm && toolResults) {
+    toolsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const query = document.getElementById('portfolioSearch').value.trim();
+      toolResults.textContent = 'جارٍ البحث...';
+      try {
+        const response = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'تعذر إكمال البحث.');
+        toolResults.replaceChildren();
+        (data.results || []).forEach((result) => {
+          const link = document.createElement('a');
+          link.href = safeProjectUrl(result.url, false);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = `${result.title || result.url}${result.snippet ? ` — ${result.snippet}` : ''}`;
+          toolResults.append(link);
+        });
+        if (!data.results?.length) toolResults.textContent = 'لا توجد نتائج.';
+      } catch (error) {
+        toolResults.textContent = error.message;
+      }
+    });
+  }
+  if (ttsForm && toolResults) {
+    ttsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = document.getElementById('portfolioTtsText').value.trim();
+      toolResults.textContent = 'جارٍ إنشاء الصوت...';
+      try {
+        const response = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        if (!response.ok) {
+          const data = await response.json();
+          throw new Error(data.error || 'تعذر إنشاء الصوت.');
+        }
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.src = URL.createObjectURL(await response.blob());
+        toolResults.replaceChildren(audio);
+      } catch (error) {
+        toolResults.textContent = error.message;
+      }
+    });
   }
 
   // Add Project Form

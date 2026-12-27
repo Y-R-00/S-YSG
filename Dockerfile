@@ -11,8 +11,10 @@ COPY package.json package-lock.json* ./
 RUN npm install --omit=dev --ignore-scripts
 
 COPY index.html ./
+COPY admin.html ./
 COPY css ./css
 COPY js ./js
+COPY db ./db
 COPY data ./data
 COPY server.js ./
 
