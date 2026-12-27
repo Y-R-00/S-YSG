@@ -1,0 +1,30 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:  # يسمح بالتشغيل اليدوي من تبويب Actions
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    name: Deploy SHAHEEN-YS to Cloudflare Pages
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: shaheen-ys          # اسم مشروع Cloudflare Pages (يمكنك تغييره)
+          directory: .                     # المجلد الذي يحتوي على الموقع (الجذر)
+          # gitHubToken: ${{ secrets.GITHUB_TOKEN }}  # اختياري لتحسين التكامل
+          # branch: main
